@@ -526,3 +526,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   .galeria-painel .gp-foto:nth-child(odd) figcaption{left:auto;right:8px}
 }
 .gp-calmo .gp-flutua{opacity:1;translate:none;scale:none;filter:none;animation:none}
+
+/* nota de parceria no fim do case (ex.: naming da Ankraz com a Aires Paiva Advocacia) */
+.case-parceria{max-width:720px;margin:0 auto;padding:6vh var(--margem) 10vh;text-align:center}
+.case-parceria .sobretitulo{display:block;margin-bottom:12px}
+.case-parceria p{font-size:clamp(15px,1.2vw,18px);line-height:1.6;opacity:.75;margin:0}
