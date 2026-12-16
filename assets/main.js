@@ -9,6 +9,7 @@
   let lenis = null;
   if (!calmo && window.Lenis) {
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+    window.slLenis = lenis;
   }
 
   /* ---------- divide títulos em palavras com máscara */
