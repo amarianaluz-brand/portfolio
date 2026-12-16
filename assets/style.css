@@ -361,3 +361,78 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
   .paralaxe{transform:none!important}
 }
 .revela-img.visto .paralaxe img{transform:scale(1.15)}
+
+/* ---------- formulários (gestão e branding) */
+.form-heroi{padding:clamp(140px,18vh,200px) var(--margem) clamp(40px,6vw,80px);position:relative;overflow:hidden}
+.form-heroi::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(122,47,176,.35),rgba(46,127,230,.12) 45%,transparent 70%);pointer-events:none}
+.form-heroi .titulo-xl{max-width:11em;margin:18px 0 34px}
+.form-abertura{font-size:clamp(19px,1.7vw,24px);line-height:1.5;color:var(--creme-70);max-width:34em;display:grid;gap:14px}
+.form-abertura strong{color:var(--creme);font-weight:400}
+.form-heroi .botao{margin-top:40px}
+.form-vitrine{display:grid;gap:clamp(40px,6vw,90px);padding:clamp(20px,4vw,60px) var(--margem)}
+.form-vitrine figure{max-width:880px;margin:0 auto;width:100%}
+.form-vitrine figure img{width:100%;border-radius:4px}
+.form-vitrine figcaption{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,30px);color:#c9b3ff}
+.form-texto{max-width:880px;margin:0 auto;width:100%}
+.form-texto h3{font-weight:400;font-size:clamp(26px,2.6vw,38px);margin-bottom:16px}
+.form-texto p{color:var(--creme-70);font-size:clamp(17px,1.4vw,20px);margin-bottom:12px}
+
+.form{margin:clamp(30px,6vw,90px) var(--margem) clamp(60px,10vw,140px);max-width:900px;margin-inline:auto;
+  border:1px solid var(--linha);border-radius:28px;background:linear-gradient(160deg,rgba(12,11,51,.92),rgba(6,5,31,.96));
+  padding:clamp(26px,4.5vw,64px);position:relative;scroll-margin-top:90px;box-shadow:0 40px 120px -40px rgba(122,47,176,.45)}
+@media (max-width:960px){.form{margin-inline:var(--margem)}}
+.form-topo{display:flex;align-items:center;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
+.form-barra{flex:1;height:2px;background:var(--linha);border-radius:2px;overflow:hidden}
+.form-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--azul-claro),#b98cff);transform-origin:left;transform:scaleX(0);transition:transform .8s var(--suave)}
+.form-contador{font-size:13px;letter-spacing:.12em;color:var(--creme-40);min-width:3.5em;text-align:right}
+.form-palco{position:relative}
+.form-passo{position:absolute;left:0;right:0;top:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(34px);filter:blur(6px);
+  transition:opacity .7s var(--suave),transform .9s var(--suave),filter .7s var(--suave),visibility 0s .7s}
+.form-passo.antes{transform:translateY(-34px)}
+.form-passo.ativo{position:relative;visibility:visible;opacity:1;pointer-events:auto;transform:none;filter:none;transition-delay:.12s,.12s,.12s,0s}
+.form-passo.ativo .form-opcao{animation:opcaoEntra .7s var(--suave) both;animation-delay:calc(.18s + var(--k)*.05s)}
+@keyframes opcaoEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.form-passo.treme{animation:treme .45s}
+@keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.form-pergunta{font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 12px}
+.form-ajuda{color:var(--creme-70);font-size:16px;max-width:38em;margin-bottom:8px}
+.form-imagem{margin:18px 0 6px}
+.form-imagem img{width:100%;max-height:62vh;object-fit:contain;object-position:left;border-radius:4px}
+.form-campo{margin-top:22px}
+.form-rotulo{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--creme-40);margin-bottom:6px}
+.form input[type=text],.form input[type=tel],.form textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--creme-40);
+  color:var(--creme);font:inherit;font-size:clamp(20px,2vw,26px);padding:10px 0;outline:none;border-radius:0;transition:border-color .3s}
+.form textarea{font-size:18px;line-height:1.5;resize:vertical;border:1px solid var(--creme-40);border-radius:12px;padding:14px 16px}
+.form input:focus,.form textarea:focus{border-color:#c9b3ff}
+.form ::placeholder{color:rgba(239,238,233,.28)}
+.form-opcoes{display:grid;gap:10px;margin-top:24px}
+.form-opcao{position:relative;display:block;cursor:pointer}
+.form-opcao input{position:absolute;opacity:0;pointer-events:none}
+.form-opcao span{display:flex;align-items:center;gap:14px;padding:15px 20px;border:1px solid var(--linha);border-radius:14px;font-size:17px;
+  transition:background .3s,border-color .3s,color .3s}
+.form-opcao span::before{content:"";flex:0 0 18px;height:18px;border-radius:50%;border:1px solid var(--creme-40);transition:background .3s,border-color .3s,box-shadow .3s}
+.form-opcoes.multi .form-opcao span::before{border-radius:5px}
+.form-opcao:hover span{border-color:var(--creme-40);background:rgba(239,238,233,.04)}
+.form-opcao input:checked+span{border-color:#c9b3ff;background:rgba(122,47,176,.22)}
+.form-opcao input:checked+span::before{background:#c9b3ff;border-color:#c9b3ff;box-shadow:inset 0 0 0 4px var(--noite2)}
+.form-opcao input:focus-visible+span{outline:2px solid var(--azul-claro);outline-offset:2px}
+.form-outro-texto{margin-top:4px}
+.form-consentimento{display:flex;gap:12px;align-items:flex-start;margin-top:28px;font-size:14px;color:var(--creme-70);cursor:pointer}
+.form-consentimento input{margin-top:3px;width:18px;height:18px;accent-color:#c9b3ff;flex:0 0 auto}
+.form-mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-rodape{display:flex;align-items:center;gap:14px;margin-top:clamp(30px,4vw,48px);flex-wrap:wrap}
+.form-rodape .botao{cursor:pointer;border:0;font-family:inherit}
+.form-voltar{background:none;border:1px solid var(--linha)!important;color:var(--creme-70);padding:16px 24px}
+.form-voltar:disabled{opacity:.3;cursor:default}
+.form-avancar:disabled{opacity:.6;cursor:wait}
+.form-aviso{flex-basis:100%;min-height:1.4em;color:#ffb4c8;font-size:15px}
+.form-aviso a{text-decoration:underline}
+.form-dica{font-size:13px;color:var(--creme-40);margin-left:auto}
+@media (hover:none){.form-dica{display:none}}
+.form-obrigado{display:none;text-align:left}
+.form.enviado .form-topo,.form.enviado .form-palco,.form.enviado .form-rodape{display:none}
+.form.enviado .form-obrigado{display:block;animation:opcaoEntra 1s var(--suave) both}
+.form-obrigado img{width:56px;margin-bottom:26px;animation:gira 2.4s var(--suave) infinite}
+.form-obrigado p{color:var(--creme-70);font-size:clamp(18px,1.6vw,22px);max-width:30em;margin-top:16px}
+.form-obrigado .botao{margin-top:34px}
